@@ -1,0 +1,57 @@
+AI Chat Documentation for Final Project: Netflix Content Duration Prediction
+
+This file documents the generative AI assistance used to plan, code, and refine the data science project.
+
+Tool used:
+- ChatGPT
+
+Dataset:
+- Netflix Movies and TV Shows
+- Kaggle source used in notebook: https://www.kaggle.com/datasets/shivamb/netflix-shows
+
+Chat / Prompt Transcript
+
+Prompt 1:
+I need to develop a comprehensive data science portfolio project using a dataset of my choice. The deliverables include data.csv, analysis.ipynb, and chat.txt. The project must include dataset explanation, data cleaning, EDA, outlier analysis, relationships between variables, linear regression, polynomial regression, ridge regression, model comparison, performance metrics, and grid search for Ridge.
+
+AI Response Summary:
+The AI suggested using the Netflix Movies and TV Shows dataset and focusing the regression task on movie duration in minutes. The reasoning was that the raw Netflix dataset is mostly categorical, but movie duration can be extracted from the duration column as a numeric target.
+
+Prompt 2:
+Help me choose a meaningful prediction target for netflix_titles.csv that satisfies a regression modeling requirement.
+
+AI Response Summary:
+The AI recommended predicting duration_minutes for movies only. TV shows were excluded from the regression target because their duration is measured in seasons rather than minutes.
+
+Prompt 3:
+Generate Python code for loading netflix_titles.csv, inspecting missing values, checking duplicates, and cleaning the data.
+
+AI Response Summary:
+The AI generated pandas code to load the CSV, inspect data with head(), info(), describe(), isna().sum(), and duplicated().sum(). It also suggested correcting rows where movie duration appeared in the rating column, filling categorical missing values with "Unknown", converting date_added to datetime, and creating date-derived features.
+
+Prompt 4:
+Create EDA code for distributions, outliers, and relationships between variables.
+
+AI Response Summary:
+The AI suggested visualizations including content type counts, top genres, movie duration histogram, duration boxplot, rating vs duration boxplot, release year vs duration scatter/regression plot, and a correlation heatmap.
+
+Prompt 5:
+Create code for comparing Linear Regression, Polynomial Regression, and Ridge Regression using both single-variable and multi-variable approaches.
+
+AI Response Summary:
+The AI generated scikit-learn pipelines for single-variable models using release_year, and multi-variable models using release_year, year_added, month_added, title_length, description_length, rating_clean, country_primary, and main_genre. It recommended RMSE, MAE, and R² as model evaluation metrics.
+
+Prompt 6:
+Add hyperparameter tuning for Ridge Regression using GridSearchCV.
+
+AI Response Summary:
+The AI generated a Ridge Regression pipeline with GridSearchCV over alpha values [0.01, 0.1, 1, 10, 100, 1000], using cross-validation and RMSE-based scoring.
+
+Prompt 7:
+Improve the notebook documentation so it is clear enough for GitHub and portfolio use.
+
+AI Response Summary:
+The AI added Markdown explanations for the dataset, cleaning decisions, EDA interpretation, modeling strategy, model comparison, grid search, conclusion, and project limitations.
+
+Notes:
+The AI was used as a coding and documentation assistant. All code was reviewed, adjusted, and executed in the notebook environment before final submission.
